@@ -1,5 +1,5 @@
 // GeoQuesser — угадай место по фото с улиц.
-// Фото: открытый каталог Panoramax (STAC API, без ключа). Карта: Leaflet + тайлы CARTO/OSM.
+// Фото: открытый каталог Panoramax (STAC API, без ключа). Карта: Leaflet и тайлы OpenStreetMap.
 import { REGIONS, regionExtent } from './regions.js';
 import { hasWebGL, flatViewer } from './flatview.js';
 
@@ -521,8 +521,8 @@ function renderBest() {
 // ---------- меню ----------
 function initMenu() {
   const reg = $('regions');
-  reg.innerHTML = Object.entries(REGIONS).map(([k, r], i) =>
-    `<button type="button" data-v="${k}" class="${k === opts.region ? 'on' : ''}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="name">${r.name}</span></button>`).join('');
+  reg.innerHTML = Object.entries(REGIONS).map(([k, r]) =>
+    `<button type="button" data-v="${k}" class="${k === opts.region ? 'on' : ''}"><span class="name">${r.name}</span></button>`).join('');
   reg.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     opts.region = b.dataset.v;

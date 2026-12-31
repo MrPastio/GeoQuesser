@@ -116,10 +116,8 @@ h1 em { font-style: italic; font-weight: 300; color: var(--signal); }
 .regions button:first-child { grid-column: 1 / -1; }
 .regions button:nth-child(even) { border-right: 1px solid var(--rule); }
 .regions button:nth-child(odd):not(:first-child) { padding-left: 14px; }
-.regions button .n { font: 400 11px var(--mono); color: var(--ink-3); width: 18px; }
 .regions button:hover { color: var(--signal); }
 .regions button.on { color: var(--signal); }
-.regions button.on .n { color: var(--signal); }
 .regions button.on .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 .row-field { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
